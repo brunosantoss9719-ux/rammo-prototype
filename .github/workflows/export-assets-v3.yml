@@ -1,0 +1,23 @@
+name: Export V3 sample assets
+on:
+  push:
+    branches:
+      - assistant-export-assets-20261202
+  workflow_dispatch:
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package data and images
+        run: |
+          mkdir -p export
+          cp data.json export/data.json
+          cp -R img export/img
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rammo-v3-sample-assets
+          path: export
+          compression-level: 0
